@@ -89,7 +89,7 @@ with t1:
     c1,c2,c3=st.columns([2,1,1])
     with c1:symptoms=st.text_area("현재 증상",placeholder="예: 어제부터 목이 아프고 열이 38도이며 기침이 납니다.",height=110)
     with c2:age=st.text_input("나이(선택)",placeholder="예: 32세")
-    with c3:sex=st.selectbox("성별(선택)",["미입력","여성","남성","기타"])
+    with c3:sex=st.selectbox("성별(선택)",["미입력","여성","남성"])
     duration=st.selectbox("증상 지속 기간",["","갑자기 발생","몇 시간","1~2일","3~7일","1주 이상","반복적으로 발생"])
     extra=st.text_input("기저질환·복용약·알레르기 등(선택)")
     if st.button("AI 대처 방법 및 진료과 안내 받기",type="primary",use_container_width=True):
