@@ -182,9 +182,13 @@ with t2:
 with t3:
     st.subheader("긴급 신고 시 현재 위치 전달")
     st.warning("위치 문구 생성과 음성 읽기 보조 기능입니다. 실제 신고 접수·문자 발송은 하지 않습니다.")
-    loc2=streamlit_geolocation()
-    yy=loc2.get("latitude") if isinstance(loc2,dict) else None
-    xx=loc2.get("longitude") if isinstance(loc2,dict) else None
+
+    # 위치 컴포넌트는 탭 2에서 한 번만 호출합니다.
+    # streamlit_geolocation 라이브러리가 내부 key="loc"를 고정하므로
+    # 두 번 호출하면 StreamlitDuplicateElementKey가 발생합니다.
+
+    yy = loc.get("latitude") if isinstance(loc, dict) else None
+    xx = loc.get("longitude") if isinstance(loc, dict) else None
     if yy and xx:
         st.success("현재 위치 좌표를 가져왔습니다.")
         yy=st.number_input("위도",value=float(yy),format="%.6f",key="em_y")
